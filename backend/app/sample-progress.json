@@ -1,0 +1,25 @@
+{
+  "completedLessons": [
+    "py_lesson_01",
+    "sql_lesson_01",
+    "py_lesson_02",
+    "sql_lesson_02",
+    "eng_lesson_01",
+    "de_lesson_01",
+    "py_lesson_03",
+    "sql_lesson_03"
+  ],
+  "lessonCompletionDates.de_lesson_01": "2026-05-18",
+  "lessonCompletionDates.eng_lesson_01": "2026-05-07",
+  "lessonCompletionDates.py_lesson_02": "2026-04-29",
+  "lessonCompletionDates.py_lesson_03": "2026-06-28",
+  "lessonCompletionDates.sql_lesson_01": "2026-04-29",
+  "lessonCompletionDates.sql_lesson_02": "2026-04-30",
+  "lessonCompletionDates.sql_lesson_03": "2026-06-23",
+  "lastStudyDate": "2026-06-28",
+  "currentStreak": 1,
+  "bestStreak": 2,
+  "points": 80,
+  "level": 1,
+  "achievements": ["first_lesson", "five_lessons"]
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+*.db
+.DS_Store
+original-courses/*.json
+user.json

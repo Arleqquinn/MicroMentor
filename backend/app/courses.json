@@ -1,0 +1,574 @@
+[
+  {
+    "id": "sql",
+    "title": "Основы SQL",
+    "category": "IT",
+    "description": "Базовые SQL-запросы: SELECT, WHERE, ORDER BY, GROUP BY и UPDATE.",
+    "lessons": [
+      {
+        "id": "sql_lesson_01",
+        "title": "Команда SELECT",
+        "content": "Таблица lessons хранит по одной строке на урок. В столбце title записано название, в minutes — длительность, а в course — название курса.\n\nSELECT title, minutes\nFROM lessons\n\nПосле SELECT перечислите столбцы, которые хотите получить. После FROM укажите таблицу. Этот запрос вернёт названия и длительность всех уроков. Для выгрузки всех столбцов можно использовать SELECT *.",
+        "questions": [
+          {
+            "question": "Как выбрать только названия уроков?",
+            "answers": [
+              "SELECT * FROM lessons",
+              "SELECT title FROM lessons",
+              "SELECT lessons FROM title",
+              "SELECT minutes FROM lessons"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "question": "Что вернёт запрос SELECT * FROM lessons?",
+            "answers": [
+              "Только названия уроков",
+              "Только первую строку",
+              "Число уроков",
+              "Все строки и столбцы таблицы lessons"
+            ],
+            "correctIndex": 3
+          }
+        ]
+      },
+      {
+        "id": "sql_lesson_02",
+        "title": "Фильтрация через WHERE",
+        "content": "Условие WHERE используется для фильтрации строк. Оно помогает выбрать только те записи, которые соответствуют заданному условию.",
+        "questions": [
+          {
+            "question": "Для чего используется WHERE?",
+            "answers": [
+              "Для удаления таблицы",
+              "Для создания базы данных",
+              "Для объединения таблиц",
+              "Для фильтрации строк"
+            ],
+            "correctIndex": 3
+          },
+          {
+            "question": "Какой запрос выберет пользователей старше 18 лет?",
+            "answers": [
+              "SELECT * FROM users WHERE age > 18",
+              "SHOW users WHERE age > 18",
+              "SELECT * FROM users WHERE age >= 18",
+              "GET users WHERE age < 18"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "sql_lesson_03",
+        "title": "Сортировка ORDER BY",
+        "content": "Чтобы найти три самых коротких урока, отсортируйте строки по длительности и ограничьте число результатов.\n\nSELECT title, minutes FROM lessons\nORDER BY minutes ASC, title ASC\nLIMIT 3\n\nASC задаёт порядок по возрастанию, DESC — по убыванию. При одинаковой длительности запрос упорядочит уроки по названию. LIMIT 3 оставит максимум три строки.",
+        "questions": [
+          {
+            "question": "Как поставить самые длинные уроки первыми?",
+            "answers": [
+              "ORDER BY minutes DESC",
+              "ORDER BY minutes ASC",
+              "LIMIT 1",
+              "WHERE minutes > 5"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "question": "Что определит порядок уроков одинаковой длины в запросе ORDER BY minutes ASC, title ASC?",
+            "answers": [
+              "Номер курса",
+              "Дата добавления",
+              "Название урока",
+              "Количество вопросов"
+            ],
+            "correctIndex": 2
+          }
+        ]
+      },
+      {
+        "id": "sql_lesson_04",
+        "title": "Группировка GROUP BY",
+        "content": "Чтобы узнать, сколько уроков в каждом курсе, сгруппируйте строки по столбцу course и подсчитайте их внутри каждой группы.\n\nSELECT course, COUNT(*) AS lesson_count\nFROM lessons\nGROUP BY course\n\nЕсли в таблице четыре урока Python и три урока SQL, результат займёт две строки. В столбце lesson_count вы увидите 4 и 3. Функция SUM(minutes) в том же запросе даст общую длительность каждого курса.",
+        "questions": [
+          {
+            "question": "Что считает COUNT(*) при группировке по курсу?",
+            "answers": [
+              "Сумму минут курса",
+              "Число строк в каждом курсе",
+              "Число столбцов таблицы",
+              "Среднюю длительность урока"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "question": "Как получить общую длительность уроков по каждому курсу?",
+            "answers": [
+              "SELECT course, COUNT(*) FROM lessons GROUP BY course",
+              "SELECT SUM(minutes) FROM lessons",
+              "SELECT course, SUM(minutes) FROM lessons GROUP BY course",
+              "SELECT course, minutes FROM lessons ORDER BY course"
+            ],
+            "correctIndex": 2
+          }
+        ]
+      },
+      {
+        "id": "sql_lesson_05",
+        "title": "INSERT и UPDATE",
+        "content": "Команда INSERT добавляет строку. Укажите таблицу и столбцы, затем перечислите значения в том же порядке.\n\nINSERT INTO lessons (id, title, minutes)\nVALUES (7, 'Основы SQL', 5)\n\nКоманда UPDATE изменяет уже существующие строки. Если седьмой урок теперь занимает четыре минуты, укажите его номер в условии WHERE.\n\nUPDATE lessons SET minutes = 4\nWHERE id = 7\n\nБез WHERE команда изменит длительность всех уроков в таблице.",
+        "questions": [
+          {
+            "question": "Какая команда добавит новый урок?",
+            "answers": [
+              "UPDATE",
+              "SELECT",
+              "GROUP BY",
+              "INSERT INTO"
+            ],
+            "correctIndex": 3
+          },
+          {
+            "question": "Что изменит запрос UPDATE lessons SET minutes = 4 WHERE id = 7?",
+            "answers": [
+              "Длительность урока с номером 7",
+              "Номер четвёртого урока",
+              "Длительность всех уроков",
+              "Название урока с номером 7"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "py",
+    "title": "Python для начинающих",
+    "category": "IT",
+    "description": "Научитесь хранить результаты уроков, считать баллы и определять уровень ученика.",
+    "lessons": [
+      {
+        "id": "py_lesson_01",
+        "title": "Переменные",
+        "content": "Переменная — это имя, по которому можно обратиться к значению. Знак = связывает имя слева со значением справа. Тип значения Python определяет автоматически.\n\nПредставьте, что за первый урок вы получили 10 баллов. Сохраните их в переменной points и прибавьте ещё 5 за тест.\n\npoints = 10\npoints = points + 5\nprint(points)\n\nНа экране появится 15. Во второй строке Python сначала вычисляет сумму, затем связывает имя points с новым значением.",
+        "questions": [
+          {
+            "question": "Как правильно объявить переменную в Python?",
+            "answers": [
+              "x = 5",
+              "int x = 5",
+              "var x : 5",
+              "5 = x"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "question": "Что выведет print(points) после команд points = 10 и points = points + 5?",
+            "answers": [
+              "5",
+              "15",
+              "10",
+              "105"
+            ],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "py_lesson_02",
+        "title": "Списки",
+        "content": "Список хранит несколько значений в заданном порядке. Запишите баллы за три урока в квадратных скобках, разделив числа запятыми.\n\nscores = [10, 5, 8]\nprint(scores[0])\n\nПервый элемент имеет индекс 0, поэтому программа выведет 10. Выражение scores[1] вернёт второй элемент, то есть 5. Чтобы добавить результат четвёртого урока в конец списка, вызовите scores.append(7).",
+        "questions": [
+          {
+            "question": "Какие скобки используют для записи списка в Python?",
+            "answers": [
+              "()",
+              "{}",
+              "[]",
+              "<>"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "question": "Чему равно scores[1] для списка [10, 5, 8]?",
+            "answers": [
+              "10",
+              "5",
+              "8",
+              "1"
+            ],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "py_lesson_03",
+        "title": "Условия",
+        "content": "Условие if позволяет выполнить код только при выполнении проверки. Допустим, для перехода на новый уровень нужно набрать минимум 100 баллов.\n\npoints = 100\nif points >= 100:\n    print('Новый уровень')\nelse:\n    print('Продолжайте учиться')\n\nОператор >= означает «больше или равно». При 100 баллах сработает первая ветка. Отступы показывают, какие команды относятся к каждой ветке.",
+        "questions": [
+          {
+            "question": "Как проверить, что баллов не меньше 100?",
+            "answers": [
+              "points > 100",
+              "points < 100",
+              "points >= 100",
+              "points == 100"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "question": "Какую ветку выполнит программа из урока при points = 99?",
+            "answers": [
+              "Обе по очереди",
+              "Ни одну",
+              "Только if",
+              "Только else"
+            ],
+            "correctIndex": 3
+          }
+        ]
+      },
+      {
+        "id": "py_lesson_04",
+        "title": "Циклы",
+        "content": "Цикл for по очереди берёт каждый элемент списка. Чтобы подсчитать общую сумму, начните с нуля и на каждом шаге прибавляйте очередной результат.\n\nscores = [10, 5, 8]\ntotal = 0\nfor score in scores:\n    total += score\nprint(total)\n\nЗначение total меняется с 0 на 10, затем на 15 и на 23. Последняя строка стоит без отступа, поэтому программа выводит итог один раз после цикла.",
+        "questions": [
+          {
+            "question": "Чему будет равен total после цикла из урока, если scores = [5, 10, 10]?",
+            "answers": [
+              "25",
+              "10",
+              "15",
+              "5"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "question": "Сколько раз выполнится тело цикла for score in scores для пустого списка?",
+            "answers": [
+              "Один раз",
+              "Ни разу",
+              "Два раза",
+              "Бесконечно много раз"
+            ],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "py_lesson_05",
+        "title": "Функции",
+        "content": "Когда одно и то же вычисление нужно повторить, его удобно вынести в функцию. После def пишут имя функции и её параметры. Команда return возвращает результат.\n\ndef level(points):\n    return points // 100 + 1\n\nprint(level(180))\n\nОператор // даёт целую часть частного с округлением вниз. В 180 баллах одна полная сотня. Прибавляем единицу и получаем второй уровень.",
+        "questions": [
+          {
+            "question": "Какое слово возвращает результат из функции?",
+            "answers": [
+              "for",
+              "if",
+              "def",
+              "return"
+            ],
+            "correctIndex": 3
+          },
+          {
+            "question": "Чему равно level(200) в примере?",
+            "answers": [
+              "1",
+              "2",
+              "3",
+              "200"
+            ],
+            "correctIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eng",
+    "title": "Английский для начинающих",
+    "category": "Языки",
+    "description": "Познакомьтесь с новым собеседником, представьтесь и сделайте заказ в кафе.",
+    "lessons": [
+      {
+        "id": "eng_lesson_01",
+        "title": "Приветствие",
+        "content": "С другом можно поздороваться коротким Hi! Фраза Hello! подойдёт и при первой встрече. Утром часто говорят Good morning! («Доброе утро!»), а вечером — Good evening! («Добрый вечер!»).\n\nЕсли вы уже уходите, скажите Goodbye! («До свидания!») или See you tomorrow! («До завтра!»).",
+        "questions": [
+          {
+            "question": "Как пожелать собеседнику доброго утра?",
+            "answers": [
+              "Goodbye!",
+              "Good morning!",
+              "Good evening!",
+              "See you tomorrow!"
+            ],
+            "correctIndex": 1
+          },
+          {
+            "question": "Вы уходите и увидитесь завтра. Что сказать?",
+            "answers": [
+              "Hi!",
+              "Good morning!",
+              "See you tomorrow!",
+              "Hello!"
+            ],
+            "correctIndex": 2
+          }
+        ]
+      },
+      {
+        "id": "eng_lesson_02",
+        "title": "Знакомство",
+        "content": "Чтобы узнать имя, спросите What’s your name? («Как тебя зовут?»). Можно ответить My name is Anna или просто I’m Anna. Фраза I’m — сокращение от I am.\n\n— Hi! I’m Max. What’s your name?\n— My name is Anna.\n— Nice to meet you!\n\nПоследняя реплика означает «Приятно познакомиться!». Ответить можно Nice to meet you too!",
+        "questions": [
+          {
+            "question": "Как спросить имя собеседника?",
+            "answers": [
+              "What’s your name?",
+              "My name is Anna.",
+              "I’m Max.",
+              "Nice to meet you!"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "question": "Как сказать «Меня зовут Анна»?",
+            "answers": [
+              "Nice to meet you!",
+              "I’m Max.",
+              "What’s your name?",
+              "My name is Anna."
+            ],
+            "correctIndex": 3
+          }
+        ]
+      },
+      {
+        "id": "eng_lesson_03",
+        "title": "Глагол to be",
+        "content": "В русском языке мы говорим «Я студент». В английском перед словом student нужен глагол to be. Его форма зависит от того, о ком идёт речь.\n\nI am a student. — Я студент.\nYou are a student. — Ты студент.\nShe is a student. — Она студентка.\n\nС he и it также используют is. С we и they используют are.",
+        "questions": [
+          {
+            "question": "Какое слово пропущено в предложении She ___ a student?",
+            "answers": [
+              "am",
+              "are",
+              "be",
+              "is"
+            ],
+            "correctIndex": 3
+          },
+          {
+            "question": "Как сказать «Мы студенты»?",
+            "answers": [
+              "We am students.",
+              "We are students.",
+              "We is students.",
+              "We students."
+            ],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "eng_lesson_04",
+        "title": "Числа от 1 до 10",
+        "content": "Повторите вслух первые пять чисел. One — один, two — два, three — три, four — четыре, five — пять. Дальше идут six — шесть, seven — семь, eight — восемь, nine — девять и ten — десять.\n\nПоставьте число перед существительным. One ticket означает «один билет», а three tickets — «три билета». Во втором случае к слову ticket добавляется окончание -s.",
+        "questions": [
+          {
+            "question": "Сколько билетов просит покупатель, говоря Four tickets, please?",
+            "answers": [
+              "Два",
+              "Три",
+              "Четыре",
+              "Пять"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "question": "Как сказать «восемь билетов»?",
+            "answers": [
+              "Eight tickets",
+              "Six tickets",
+              "Nine tickets",
+              "Ten tickets"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "eng_lesson_05",
+        "title": "В кафе",
+        "content": "Чтобы вежливо сделать заказ, начните фразу с I’d like… («Я бы хотел…»). В конце добавьте please («пожалуйста»).\n\n— I’d like a cup of tea, please.\n— Anything else?\n— No, thank you.\n\nГость заказывает чашку чая. На вопрос «Что-нибудь ещё?» он отвечает «Нет, спасибо». Если нужен ещё и кофе, можно сказать And a coffee, please.",
+        "questions": [
+          {
+            "question": "Как вежливо попросить чашку чая?",
+            "answers": [
+              "Anything else?",
+              "No, thank you.",
+              "I’d like a cup of tea, please.",
+              "And a coffee, please."
+            ],
+            "correctIndex": 2
+          },
+          {
+            "question": "Что означает вопрос Anything else?",
+            "answers": [
+              "Что-нибудь ещё?",
+              "Сколько это стоит?",
+              "Как тебя зовут?",
+              "Можно счёт?"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de",
+    "title": "Немецкий для начинающих",
+    "category": "Языки",
+    "description": "Научитесь приветствовать собеседника, говорить о себе и покупать билеты.",
+    "lessons": [
+      {
+        "id": "de_lesson_01",
+        "title": "Приветствие",
+        "content": "В немецком языке для приветствия часто используются слова Hallo, Guten Morgen и Guten Tag. Hallo означает «Привет», Guten Morgen — «Доброе утро», а Guten Tag — «Добрый день».\n\nВечером при встрече говорят Guten Abend («Добрый вечер»). Перед сном желают Gute Nacht («Спокойной ночи»).",
+        "questions": [
+          {
+            "question": "Как переводится Hallo?",
+            "answers": [
+              "Привет",
+              "Пока",
+              "Спасибо",
+              "Доброй ночи"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "question": "Какая фраза означает «Доброе утро»?",
+            "answers": [
+              "Guten Morgen",
+              "Gute Nacht",
+              "Guten Abend",
+              "Guten Tag"
+            ],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "de_lesson_02",
+        "title": "Знакомство",
+        "content": "Чтобы представиться, скажите Ich heiße Anna («Меня зовут Анна»). Узнать имя ровесника можно с помощью вопроса Wie heißt du? («Как тебя зовут?»).\n\n— Hallo! Ich heiße Anna. Wie heißt du?\n— Ich heiße Max.\n\nПри вежливом обращении на «Вы» спросите Wie heißen Sie? В этом вопросе Sie пишут с заглавной буквы.",
+        "questions": [
+          {
+            "question": "Как представиться по-немецки?",
+            "answers": [
+              "Wie heißt du?",
+              "Wie heißen Sie?",
+              "Ich heiße Max.",
+              "Guten Tag!"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "question": "Как вежливо спросить «Как Вас зовут?»",
+            "answers": [
+              "Ich heiße Anna.",
+              "Wie heißen Sie?",
+              "Wie heißt du?",
+              "Guten Morgen!"
+            ],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "de_lesson_03",
+        "title": "Глагол sein",
+        "content": "По-немецки «быть» — sein. Чтобы сказать, где вы находитесь, выберите форму глагола для нужного местоимения.\n\nIch bin hier. — Я здесь.\nDu bist hier. — Ты здесь.\nEr ist hier. — Он здесь.\nWir sind hier. — Мы здесь.\n\nПри вежливом обращении к собеседнику также используйте sind. Фраза Sie sind hier означает «Вы здесь».",
+        "questions": [
+          {
+            "question": "Какое слово пропущено в предложении Du ___ hier?",
+            "answers": [
+              "ist",
+              "bin",
+              "sind",
+              "bist"
+            ],
+            "correctIndex": 3
+          },
+          {
+            "question": "Как перевести «Мы здесь»?",
+            "answers": [
+              "Ich bin hier.",
+              "Wir sind hier.",
+              "Er ist hier.",
+              "Du bist hier."
+            ],
+            "correctIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "de_lesson_04",
+        "title": "Числа от 1 до 10",
+        "content": "Считаем по-немецки. Eins — один, zwei — два, drei — три, vier — четыре, fünf — пять. Следующие пять чисел — sechs, sieben, acht, neun, zehn.\n\nСлово Ticket означает «билет». Чтобы попросить два билета, скажите Zwei Tickets, bitte. Для одного билета используют форму ein. Получится Ein Ticket, bitte.",
+        "questions": [
+          {
+            "question": "Что означает fünf?",
+            "answers": [
+              "Три",
+              "Четыре",
+              "Пять",
+              "Шесть"
+            ],
+            "correctIndex": 2
+          },
+          {
+            "question": "Как попросить два билета?",
+            "answers": [
+              "Zwei Tickets, bitte.",
+              "Drei Tickets, bitte.",
+              "Ein Ticket, bitte.",
+              "Vier Tickets, bitte."
+            ],
+            "correctIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "de_lesson_05",
+        "title": "На вокзале",
+        "content": "Чтобы купить билет до нужного города, поставьте nach перед его названием. Фраза Ein Ticket nach Berlin, bitte означает «Один билет до Берлина, пожалуйста».\n\n— Ein Ticket nach Berlin, bitte.\n— Einfach oder hin und zurück?\n— Hin und zurück, bitte.\n\nКассир спрашивает, нужен ли билет в одну сторону (einfach) или туда и обратно (hin und zurück). В этом диалоге пассажир выбирает второй вариант.",
+        "questions": [
+          {
+            "question": "Как попросить билет до Берлина?",
+            "answers": [
+              "Ein Ticket aus Berlin, bitte.",
+              "Ein Ticket nach Berlin, bitte.",
+              "Ein Ticket in Berlin, bitte.",
+              "Ein Ticket von Berlin, bitte."
+            ],
+            "correctIndex": 1
+          },
+          {
+            "question": "Какой ответ означает «Туда и обратно, пожалуйста»?",
+            "answers": [
+              "Einfach, bitte.",
+              "Ein Ticket, bitte.",
+              "Zwei Tickets, bitte.",
+              "Hin und zurück, bitte."
+            ],
+            "correctIndex": 3
+          }
+        ]
+      }
+    ]
+  }
+]

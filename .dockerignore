@@ -1,0 +1,9 @@
+*
+!flutter/
+flutter/*
+!flutter/nginx.conf
+!web/
+web/*
+!web/Dockerfile
+!web/dist/
+!web/dist/**

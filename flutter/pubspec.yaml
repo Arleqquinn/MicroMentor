@@ -1,0 +1,36 @@
+name: micro_mentor
+description: "MicroMentor"
+publish_to: none
+version: 1.0.0+3
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: 1.6.0
+  shared_preferences: 2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - lib/assets/fonts/LICENSE.txt
+    - lib/assets/fonts/Roboto_LICENSE.txt
+  fonts:
+    - family: OpenSans
+      fonts:
+        - asset: lib/assets/fonts/OpenSans-Regular.ttf
+          weight: 400
+        - asset: lib/assets/fonts/OpenSans-Semibold.ttf
+          weight: 600
+        - asset: lib/assets/fonts/OpenSans-Bold.ttf
+          weight: 700
+    - family: Roboto
+      fonts:
+        - asset: lib/assets/fonts/Roboto-Regular.ttf
